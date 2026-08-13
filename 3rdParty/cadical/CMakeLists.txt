@@ -16,6 +16,7 @@ target_include_directories(cadical PUBLIC src)
 target_compile_definitions(cadical PRIVATE 
     NDEBUG 
     NBUILD
+    $<$<PLATFORM_ID:Darwin>:NCLOSEFROM>
 )
 
 if(WIN32)
