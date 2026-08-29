@@ -11,7 +11,10 @@ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
 # Added CONFIGURE_DEPENDS so CMake knows to auto-rebuild if you add new files to the folder.
 file(GLOB_RECURSE SRCS CONFIGURE_DEPENDS "./src/*.cpp" "./api/*.cpp")
+list(APPEND SRCS "./c++/src/ParserDimacs.cpp")
+
 file(GLOB_RECURSE HEADERS CONFIGURE_DEPENDS "./src/*.hpp" "./api/*.hpp")
+list(APPEND HEADERS "./c++/src/ParserDimacs.hpp" "./c++/src/BufferRead.hpp")
 
 add_library(bipe ${SRCS})
 add_library(bipe::bipe ALIAS bipe) 
